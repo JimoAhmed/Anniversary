@@ -1,0 +1,176 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Sitka Banner', 'Sitka', 'Georgia', 'Times New Roman', 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    overflow-y: auto;
+    position: relative;
+}
+
+.heart {
+    position: fixed;
+    background-color: #ff6b8b;
+    width: 20px;
+    height: 20px;
+    transform: rotate(-45deg);
+    animation: float 8s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.heart:before,
+.heart:after {
+    content: '';
+    width: 20px;
+    height: 20px;
+    background-color: #ff6b8b;
+    border-radius: 50%;
+    position: absolute;
+}
+
+.heart:before {
+    top: -10px;
+    left: 0;
+}
+
+.heart:after {
+    left: 10px;
+    top: 0;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0) rotate(-45deg);
+        opacity: 0.8;
+    }
+    50% {
+        transform: translateY(-30px) rotate(-45deg);
+        opacity: 0.5;
+    }
+    100% {
+        transform: translateY(0) rotate(-45deg);
+        opacity: 0.8;
+    }
+}
+
+.container {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    padding: 3rem;
+    border-radius: 30px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+    max-width: 900px;
+    width: 100%;
+    margin: 40px auto;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+h1 {
+    font-family: 'Sitka Banner', 'Sitka', 'Georgia', 'Times New Roman', 'Dancing Script', cursive;
+    font-size: 3.8rem;
+    color: #ff4d7e;
+    margin-bottom: 1.5rem;
+    text-shadow: 2px 2px 0 rgba(255, 200, 200, 0.5);
+    word-break: break-word;
+    font-weight: 600;
+}
+
+.note {
+    font-size: 1.25rem;
+    color: #4a3a3a;
+    line-height: 2;
+    margin: 2rem 0;
+    text-align: left;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    font-family: 'Sitka Banner', 'Sitka', 'Georgia', 'Times New Roman', serif;
+    max-height: none;
+    overflow-y: visible;
+    padding: 0 15px;
+    font-style: normal;
+    font-weight: 400;
+}
+
+.btn {
+    background: #ff6b8b;
+    color: white;
+    border: none;
+    padding: 1.2rem 3.5rem;
+    font-size: 1.3rem;
+    border-radius: 60px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Sitka Banner', 'Sitka', 'Georgia', 'Times New Roman', serif;
+    font-weight: 600;
+    margin-top: 1.5rem;
+    letter-spacing: 2px;
+    box-shadow: 0 8px 0 #c44d6b;
+    text-transform: uppercase;
+}
+
+.btn:hover {
+    background: #ff4d7e;
+    transform: translateY(5px);
+    box-shadow: 0 3px 0 #c44d6b;
+}
+
+.btn:active {
+    transform: translateY(8px);
+    box-shadow: 0 0px 0 #c44d6b;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 220, 220, 0.5);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #ff8da1;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #ff6b8b;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 20px 15px;
+    }
+    
+    .container {
+        padding: 2rem 1.5rem;
+        margin: 20px auto;
+    }
+    
+    h1 {
+        font-size: 2.5rem;
+    }
+    
+    .note {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        padding: 0 5px;
+    }
+    
+    .btn {
+        padding: 1rem 2.5rem;
+        font-size: 1.1rem;
+    }
+}

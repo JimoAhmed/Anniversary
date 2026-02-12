@@ -1,0 +1,550 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to right, #f8c8dc, #a2d2ff);
+    padding: 1rem;
+    min-height: 100vh;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    padding: 0 0.5rem;
+}
+
+header h1 {
+    color: #d63384;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+}
+
+header p {
+    color: #555;
+    font-style: italic;
+    font-size: clamp(0.9rem, 3vw, 1.1rem);
+}
+
+.scrapbook-container {
+    max-width: 100%;
+    margin: 0 auto;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    overflow: hidden;
+    position: relative;
+    padding: 1.5rem;
+    min-height: 60vh;
+}
+
+.month-page {
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+.month-page.active {
+    display: block;
+}
+
+.month-title {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    background: linear-gradient(135deg, #ff6b8b, #ffccd5);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    position: relative;
+}
+
+.month-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 3px;
+    background: linear-gradient(to right, transparent, #ff6b8b, transparent);
+}
+
+/* MAIN GRID LAYOUT - 8:4 columns */
+.content-grid {
+    display: grid;
+    grid-template-columns: 8fr 4fr;
+    gap: 1.5rem;
+    align-items: start;
+    min-height: 400px;
+}
+
+/* Left Column: Media (col-8) */
+.media-column {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 1rem;
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.03);
+}
+
+.media-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.8rem;
+    height: 100%;
+}
+
+/* Right Column: Note (col-4) */
+.note-column {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.note-container {
+    background: #fff0f6;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    border-left: 4px solid #ff6b8b;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.note-container h3 {
+    color: #d63384;
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    margin-bottom: 1rem;
+    text-align: center;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid #ffccd5;
+}
+
+.note-content {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 8px;
+    font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+}
+
+.note-content p {
+    line-height: 1.6;
+    color: #555;
+    margin-bottom: 0.8rem;
+}
+
+/* Attachment styling */
+.attachment {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    aspect-ratio: 1;
+    background: white;
+}
+
+.attachment:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.media {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.photo-attachment .media {
+    cursor: pointer;
+}
+
+.video-attachment video {
+    background: #000;
+}
+
+.attachment-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 4px;
+    font-size: 0.7rem;
+    text-align: center;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+/* Custom scrollbar for note content */
+.note-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.note-content::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 8px;
+}
+
+.note-content::-webkit-scrollbar-thumb {
+    background: #ff6b8b;
+    border-radius: 8px;
+}
+
+.note-content::-webkit-scrollbar-thumb:hover {
+    background: #e94d6d;
+}
+
+/* Navigation */
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px dashed #ffccd5;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.nav-btn {
+    background: #ff6b8b;
+    color: white;
+    border: none;
+    padding: 0.7rem 1.5rem;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: clamp(0.9rem, 2.5vw, 1rem);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    transition: all 0.3s;
+    box-shadow: 0 3px 8px rgba(255, 107, 139, 0.3);
+    flex: 1;
+    min-width: 140px;
+    justify-content: center;
+    white-space: nowrap;
+}
+
+.nav-btn:hover {
+    background: #e94d6d;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(255, 107, 139, 0.4);
+}
+
+.nav-btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+    opacity: 0.6;
+}
+
+.page-indicator {
+    text-align: center;
+    color: #777;
+    font-weight: 600;
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: #fff0f6;
+    padding: 0.6rem 1.2rem;
+    border-radius: 50px;
+    border: 1px solid #ffccd5;
+    order: -1;
+    width: 100%;
+}
+
+.page-indicator span {
+    color: #ff6b8b;
+    font-size: clamp(1.1rem, 3vw, 1.4rem);
+    font-weight: 700;
+}
+
+footer {
+    text-align: center;
+    margin-top: 1.5rem;
+    color: #777;
+    padding-top: 1rem;
+    border-top: 1px dashed #ddd;
+    font-size: 0.85rem;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Lightbox modal for images */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.95);
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+}
+
+.modal-content {
+    max-width: 95%;
+    max-height: 85%;
+    border-radius: 8px;
+    object-fit: contain;
+}
+
+.close-modal {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    color: white;
+    font-size: 35px;
+    cursor: pointer;
+    transition: color 0.3s;
+    z-index: 1001;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.close-modal:hover {
+    color: #ff6b8b;
+}
+
+/* Video styling */
+video.media {
+    background: #000;
+}
+
+video.media::-webkit-media-controls-panel {
+    background: linear-gradient(transparent, rgba(0,0,0,0.7));
+}
+
+/* ============= RESPONSIVE BREAKPOINTS ============= */
+
+/* Tablets and small laptops (768px - 1024px) */
+@media (max-width: 1024px) {
+    .content-grid {
+        grid-template-columns: 7fr 5fr;
+        gap: 1.2rem;
+    }
+    
+    .media-grid {
+        gap: 0.7rem;
+    }
+    
+    .note-container {
+        padding: 1.2rem;
+    }
+}
+
+/* Large phones and small tablets (576px - 768px) */
+@media (max-width: 768px) {
+    .content-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        min-height: auto;
+    }
+    
+    .media-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.8rem;
+    }
+    
+    .media-column {
+        padding: 1rem;
+    }
+    
+    .note-container {
+        padding: 1.2rem;
+    }
+    
+    .navigation {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .nav-btn {
+        min-width: 100%;
+        max-width: 300px;
+        margin: 0 auto;
+    }
+    
+    .page-indicator {
+        width: 100%;
+        max-width: 300px;
+        margin: 0 auto;
+    }
+}
+
+/* Small phones (up to 576px) */
+@media (max-width: 576px) {
+    body {
+        padding: 0.5rem;
+    }
+    
+    .scrapbook-container {
+        padding: 1rem;
+        border-radius: 12px;
+    }
+    
+    .media-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.6rem;
+    }
+    
+    .attachment {
+        border-radius: 8px;
+    }
+    
+    .note-container {
+        padding: 1rem;
+    }
+    
+    .note-content p {
+        line-height: 1.5;
+    }
+    
+    .nav-btn {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.9rem;
+    }
+    
+    .page-indicator {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+    }
+    
+    .month-title::after {
+        width: 70px;
+    }
+}
+
+/* Extra small phones (up to 400px) */
+@media (max-width: 400px) {
+    .media-grid {
+        grid-template-columns: 1fr;
+        max-width: 250px;
+        margin: 0 auto;
+    }
+    
+    .media-column {
+        padding: 0.8rem;
+    }
+    
+    .note-container h3 {
+        font-size: 1.1rem;
+    }
+    
+    .note-content p {
+        font-size: 0.9rem;
+    }
+    
+    .nav-btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.85rem;
+    }
+    
+    .page-indicator {
+        font-size: 0.85rem;
+        padding: 0.5rem;
+    }
+    
+    header h1 {
+        font-size: 1.5rem;
+    }
+    
+    header p {
+        font-size: 0.8rem;
+    }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+    .attachment:hover {
+        transform: none;
+    }
+    
+    .nav-btn:hover {
+        transform: none;
+    }
+    
+    .attachment:active {
+        transform: scale(0.98);
+    }
+    
+    .nav-btn:active {
+        transform: scale(0.98);
+    }
+}
+
+/* Landscape orientation for phones */
+@media (max-height: 600px) and (orientation: landscape) {
+    .scrapbook-container {
+        min-height: auto;
+        padding: 1rem;
+    }
+    
+    .content-grid {
+        min-height: 300px;
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    .media-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .note-content {
+        max-height: 200px;
+    }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    body {
+        background: linear-gradient(to right, #2c003e, #001f3f);
+    }
+    
+    .scrapbook-container {
+        background: #1a1a1a;
+        color: #e0e0e0;
+    }
+    
+    .media-column {
+        background: #2a2a2a;
+    }
+    
+    .note-container {
+        background: #2a1a2a;
+        color: #e0e0e0;
+    }
+    
+    .note-content p {
+        color: #cccccc;
+    }
+    
+    header p {
+        color: #aaa;
+    }
+    
+    footer {
+        color: #aaa;
+    }
+}
